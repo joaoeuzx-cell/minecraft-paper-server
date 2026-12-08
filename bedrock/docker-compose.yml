@@ -1,0 +1,22 @@
+services:
+  bedrock:
+    image: itzg/minecraft-bedrock-server:stable
+    restart: unless-stopped
+    stdin_open: true
+    tty: true
+    environment:
+      EULA: "${EULA:-FALSE}"
+      SERVER_NAME: "${SERVER_NAME:-Servidor Bedrock}"
+      GAMEMODE: survival
+      DIFFICULTY: normal
+      ONLINE_MODE: "true"
+      SERVER_UDP_PORTS: "${SERVER_ADDRESS:-<public_ip>}:19140-19155:19140-19155"
+    ports:
+      - "19132:19132/tcp"
+      - "19140-19155:19140-19155/udp"
+    volumes:
+      - bedrock_data:/data
+    stop_grace_period: 1m
+
+volumes:
+  bedrock_data:
